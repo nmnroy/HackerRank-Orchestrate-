@@ -1,0 +1,5 @@
+user_id,image_paths,user_claim,claim_object
+U1,images/test/case_001/img_1.jpg,My car got a dent,car
+U2,images/test/case_002/img_1.jpg ; images/test/case_002/img_2.jpg,Screen broken,laptop
+U3,images/test/case_003/missing.jpg,Lost in transit,package
+U4,images/test/case_001/img_1.jpg,Boat sank,boat

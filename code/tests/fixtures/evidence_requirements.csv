@@ -1,0 +1,4 @@
+requirement_id,claim_object,applies_to,minimum_image_evidence
+REQ1,car,damage,Clear photo
+REQ2,all,general,Context photo
+REQ3,laptop,screen,Screen photo

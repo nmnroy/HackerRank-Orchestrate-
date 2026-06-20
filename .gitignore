@@ -1,0 +1,24 @@
+# Environments
+.env
+venv/
+env/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Mac
+.DS_Store
+
+# Cache
+.cache/
+.pytest_cache/
+
+# Zips
+*.zip
+
+# IDEs
+.vscode/
+.idea/

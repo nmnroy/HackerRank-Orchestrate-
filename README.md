@@ -106,18 +106,45 @@ git clone git@github.com:interviewstreet/hackerrank-orchestrate-june26.git
 cd hackerrank-orchestrate-june26
 ```
 
-You are free to use any language or runtime. Python, JavaScript, and TypeScript are all reasonable choices.
+Set up your Python environment:
+
+```bash
+python -m venv venv
+source venv/bin/activate
+pip install -r code/requirements.txt
+```
+
+Create a `.env` file using the `.env.example` format, and add your API keys.
+
+```bash
+cp .env.example .env
+```
+
+Run the pipeline:
+
+```bash
+PYTHONPATH=. venv/bin/python code/run_test_set.py --claims-csv dataset/claims.csv --output-csv output.csv
+```
+
+Run the evaluation:
+
+```bash
+PYTHONPATH=. venv/bin/python evaluation/run_eval.py
+```
+
+### Architecture Overview
+
+This solution utilizes a robust multi-modal and multi-provider architecture:
+- **Vision Parsing**: Images are analyzed to determine visible damage, flags, and quality issues. The primary provider is Gemini 1.5, with an automatic fallback to Groq LLaMA Vision to gracefully handle strict `429` rate limits.
+- **Deterministic Rules Engine**: Applies historical risk flags and minimum evidence criteria safely via `history_rules.py` and `evidence_rules.py`.
+- **Reasoning**: A fast model synthesizes the rules and vision observations. Uncertain predictions dynamically trigger an escalation prompt to a larger secondary reasoning model.
+- **Resilience**: The pipeline includes localized `tenacity` retries and a safe-failure mode. If a claim exhausts all retries due to daily TPM caps, it defaults to `not_enough_information` with a `manual_review_required` flag, ensuring no claim is dropped unhandled.
 
 ---
 
 ## Evaluation
 
-The evaluation report should include:
-
-- metrics on `dataset/sample_claims.csv`
-- at least two strategies, prompts, or model configurations compared
-- the final strategy used for `output.csv`
-- operational analysis covering model calls, token usage, image usage, approximate cost, runtime, and TPM/RPM considerations
+The evaluation scripts are located in `evaluation/`. A full report of operational constraints, caching logic, evaluation metrics, and latency/TPM projections is documented in `evaluation/evaluation_report.md`.
 
 ---
 

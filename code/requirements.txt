@@ -1,0 +1,9 @@
+pydantic>=2.8.0
+loguru>=0.7
+tenacity>=8.2
+python-dotenv>=1.0
+pytest>=8.0
+google-genai
+groq
+pandas>=2.2
+pillow>=10.0
